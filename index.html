@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rómpelo: dos integraciones, los mismos sabotajes</title>
+    <meta name="description" content="Una tienda manda pedidos a un ERP. Apágalo, repite avisos, mata el servidor y mira qué integración pierde pedidos y cuál no." />
+    <meta property="og:title" content="Rómpelo" />
+    <meta property="og:description" content="Dos integraciones reciben los mismos pedidos. Sabotéalas y mira cuál aguanta." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23234f9e'/%3E%3Cpath d='M11 8c-1 3 1 4-2 7s-2 11 7 11 10-7 7-11-1-4-2-7z' fill='%23f0dcb8'/%3E%3Cpath d='M16 14l-2 4 4 2-2 5' stroke='%23234f9e' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Rómpelo</h1>
+        <p>Un taller de alfarería vende por internet y cada pedido tiene que llegar a su programa de gestión, el ERP. Dos integraciones hacen ese trabajo con los mismos pedidos. Sabotéalas.</p>
+      </header>
+
+      <section class="juego" aria-label="El taller">
+        <article class="carril" id="c-deprisa">
+          <div class="rotulo"><h2>Hecha deprisa</h2><p>Llama al ERP y, si falla, prueba tres veces.</p></div>
+          <dl><div><dt>En el ERP</dt><dd data-k="bien">0</dd></div><div class="malo"><dt>Perdidos</dt><dd data-k="perdidos">0</dd></div><div class="malo"><dt>Repetidos</dt><dd data-k="repetidos">0</dd></div><div class="malo"><dt>Descuadre</dt><dd data-k="descuadre">0 €</dd></div></dl>
+          <canvas role="img" aria-label="Pedidos de la integración hecha deprisa. El resultado está en los números de arriba."></canvas>
+        </article>
+        <article class="carril" id="c-aguanta">
+          <div class="rotulo"><h2>Hecha para aguantar</h2><p>Guarda cada pedido antes de tocar el ERP.</p></div>
+          <dl><div><dt>En el ERP</dt><dd data-k="bien">0</dd></div><div><dt>Esperando</dt><dd data-k="esperando">0</dd></div><div><dt>Apartados</dt><dd data-k="apartados">0</dd></div><div class="malo"><dt>Repetidos</dt><dd data-k="repetidos">0</dd></div></dl>
+          <canvas role="img" aria-label="Pedidos de la integración hecha para aguantar. El resultado está en los números de arriba."></canvas>
+        </article>
+
+        <div class="sabotajes" role="group" aria-label="Sabotajes">
+          <button data-s="apagado" aria-pressed="false">Apagar el ERP</button>
+          <button data-s="matar">Matar el servidor</button>
+          <button data-s="lento" aria-pressed="false">ERP que contesta tarde</button>
+          <button data-s="repite" aria-pressed="false">Repetir los avisos</button>
+          <button data-s="avalancha">Avalancha de pedidos</button>
+          <button data-s="malo">Pedido con el NIF mal</button>
+        </div>
+        <div class="mandos">
+          <p id="pista" aria-live="polite">Empieza por apagar el ERP y espera unos segundos.</p>
+          <button id="corregir" hidden>Corregir el NIF</button>
+          <button id="amanecer" class="fuerte">Terminar la noche</button>
+        </div>
+        <div id="veredicto" hidden tabindex="-1"></div>
+      </section>
+
+      <section class="noches">
+        <h2>¿Y si ha sido suerte?</h2>
+        <p>Esto ejecuta 200 noches con averías al azar, en tu navegador y con el mismo motor. Quítale una pieza y mira qué se rompe.</p>
+        <fieldset>
+          <legend>Piezas del motor</legend>
+          <label><input type="radio" name="pieza" value="" checked /><span><b>Entero</b>Con todas sus piezas.</span></label>
+          <label><input type="radio" name="pieza" value="clave" /><span><b>Sin clave</b>El ERP no puede saber si un pedido ya lo tiene.</span></label>
+          <label><input type="radio" name="pieza" value="conciliacion" /><span><b>Sin conciliación</b>Nadie repasa la tienda por si falta alguno.</span></label>
+          <label><input type="radio" name="pieza" value="reintentos" /><span><b>Sin reintentos</b>Lo que falla una vez no se vuelve a probar.</span></label>
+          <label><input type="radio" name="pieza" value="turno" /><span><b>Sin caducidad</b>Si un servidor muere con un pedido en la mano, nadie lo recoge.</span></label>
+          <label><input type="radio" name="pieza" value="cuarentena" /><span><b>Sin cuarentena</b>Los pedidos mal hechos dan vueltas para siempre.</span></label>
+          <label><input type="radio" name="pieza" value="corte" /><span><b>Sin cortacircuitos</b>Sigue llamando al ERP aunque esté caído.</span></label>
+        </fieldset>
+        <button id="simular" class="fuerte">Ejecutar 200 noches</button>
+        <div id="resultado" aria-live="polite"></div>
+      </section>
+
+      <footer>
+        <p>El taller, los clientes y el ERP de esta página son inventados. El motor es el de verdad: también está probado con PostgreSQL, con Odoo 18 y matando servidores con <code>kill -9</code>. <a href="https://github.com/Kmanuu/rompelo">Código y pruebas</a>.</p>
+        <p>Hecho por <a href="https://github.com/Kmanuu">Manuel Laguna Prieto</a>, de La Rambla, un pueblo de alfareros, con ayuda de IA.</p>
+      </footer>
+    </main>
+    <script type="module" src="/src/web/main.ts"></script>
+  </body>
+</html>

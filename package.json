@@ -1,0 +1,32 @@
+{
+  "name": "rompelo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run test/unidad",
+    "noches": "NOCHES=3000 vitest run test/unidad/noches",
+    "test:postgres": "vitest run test/real/postgres",
+    "sabotaje": "vitest run test/real/sabotaje --disable-console-intercept",
+    "test:odoo": "vitest run test/real/odoo --test-timeout=60000",
+    "servidor": "tsx --env-file=.env src/servidor/servidor.ts",
+    "demo": "npm run build && cp dist/index.html docs/index.html"
+  },
+  "devDependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource/bowlby-one": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "zod": "^4.6.7",
+    "tsx": "^4.23.16"
+  }
+}
