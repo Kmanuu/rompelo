@@ -26,7 +26,7 @@ Conectar una tienda con un ERP es fácil mientras todo va bien. Luego el ERP se 
 | **Cuarentena** | Lo que está mal hecho se aparta para que lo mire una persona | 826 dando vueltas |
 | **Cortacircuitos** | Deja de llamar a un ERP que ya está caído | Ningún pedido, pero 11.050 llamadas inútiles en vez de 1.672 |
 
-La última fila me sorprendió. Pensaba que el cortacircuitos salvaba pedidos, y solo ahorra llamadas.
+La última fila es la que menos se espera: el cortacircuitos no salva pedidos, solo ahorra llamadas.
 
 Lo difícil no es que el ERP falle, sino que **no conteste**: puede que haya apuntado el pedido y puede que no. No hay forma de saberlo desde fuera. Por eso la clave importa más que los reintentos.
 
@@ -45,7 +45,7 @@ Son averías exageradas a propósito. Una integración sencilla no falla tanto e
 
 **Procesos de verdad.** `npm run sabotaje` levanta dos servidores contra PostgreSQL y los mata con `kill -9` mientras entran 200 pedidos, corta conexiones con la base de datos y usa un ERP que apunta pedidos sin contestar. En la última pasada hubo 12 muertes y 52 avisos perdidos; llegaron los 184 pedidos buenos, una vez cada uno, y los 16 malos quedaron apartados.
 
-**Odoo 18.** La misma prueba acabando en un Odoo Community en local, al que también maté dos veces a mitad. Odoo no tiene cabecera de idempotencia, así que la clave son sus identificadores externos, que son únicos en su base de datos. Las líneas también llevan el suyo: sin él, un reintento a la vez que el original no duplicaría el pedido, pero sí lo que lleva dentro.
+**Odoo 18.** La misma prueba acabando en un Odoo Community en local, que también se mató dos veces a mitad. Odoo no tiene cabecera de idempotencia, así que la clave son sus identificadores externos, que son únicos en su base de datos. Las líneas también llevan el suyo: sin él, un reintento a la vez que el original no duplicaría el pedido, pero sí lo que lleva dentro.
 
 ## Lo que no hace
 
